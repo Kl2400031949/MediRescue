@@ -1,0 +1,58 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediRescue AI | Hospital Staff</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body data-role="staff">
+<header>
+  <div class="brand">✚ MediRescue AI <span class="tag">HOSPITAL STAFF</span></div>
+  <button onclick="logout()">Logout</button>
+</header>
+<main>
+  <section class="welcome">
+    <p class="muted">HOSPITAL / WARD WORKSPACE</p>
+    <h1>Welcome, <span id="userName">Staff</span>!</h1>
+    <p id="userEmail" class="muted"></p>
+  </section>
+  <div id="message" class="message"></div>
+
+  <section class="panel">
+    <h2>My Hospital Facility</h2>
+    <p class="muted">Select the facility where you work before submitting medicine requests.</p>
+    <div class="inline-form">
+      <select id="myFacility"></select>
+      <button class="primary" onclick="saveMyFacility()">Save Facility</button>
+    </div>
+    <p id="facilityStatus" class="muted"></p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><div><h2>Medicine Availability</h2><p class="muted">Read-only stock visibility across listed facilities.</p></div><button onclick="loadStaffData()">Refresh</button></div>
+    <input id="staffSearch" class="search" placeholder="Search medicine or facility...">
+    <div class="table-wrap"><table><thead><tr><th>Medicine</th><th>Facility</th><th>Location</th><th>Batch</th><th>Available</th><th>Days Cover</th><th>Expiry</th></tr></thead><tbody id="staffInventoryBody"></tbody></table></div>
+  </section>
+
+  <section class="panel">
+    <h2>Request Medicine for a Patient</h2>
+    <form id="requestForm" class="form-grid">
+      <label>Medicine<select id="requestMedicine" required></select></label>
+      <label>Patient Reference<input id="patientReference" required maxlength="150" placeholder="Patient ID / Reference"></label>
+      <label>Quantity<input id="requestQuantity" type="number" min="1" required></label>
+      <label>Urgency<select id="urgency"><option>Normal</option><option>High</option><option>Critical</option></select></label>
+      <label class="wide">Notes<textarea id="requestNotes" rows="2" placeholder="Optional details"></textarea></label>
+      <div class="form-actions"><button class="primary" type="submit">Submit Medicine Request</button></div>
+    </form>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><div><h2>My Medicine Requests</h2><p class="muted">Track review and delivery status.</p></div><button onclick="loadMyRequests()">Refresh</button></div>
+    <div class="table-wrap"><table><thead><tr><th>Request</th><th>Patient Ref.</th><th>Medicine</th><th>Quantity</th><th>Urgency</th><th>Status</th><th>Reason</th><th>Action</th></tr></thead><tbody id="myRequestsBody"></tbody></table></div>
+  </section>
+</main>
+<footer>MediRescue AI · Hospital Staff Portal</footer>
+<script src="dashboard.js"></script>
+</body>
+</html>

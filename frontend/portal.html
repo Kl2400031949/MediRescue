@@ -1,0 +1,100 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediRescue AI | Healthcare Supply Intelligence</title>
+  <link rel="stylesheet" href="portal.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="#"><span class="brand-icon">✚</span> MediRescue<span>AI</span></a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#about">About</a>
+      <button class="nav-btn" id="navLogin">Login</button>
+    </div>
+  </nav>
+
+  <main class="hero" id="home">
+    <section class="hero-copy">
+      <div class="eyebrow"><span></span> PREDICTIVE HEALTHCARE INTELLIGENCE</div>
+      <h1>Essential medicines.<br><span>Always within reach.</span></h1>
+      <p class="hero-description">
+        Predict medicine shortages, prevent expiry waste and connect
+        healthcare facilities through smarter inventory intelligence.
+      </p>
+      <div class="hero-actions">
+        <button class="primary-btn" id="getStarted">Get Started <span>→</span></button>
+        <a class="secondary-btn" href="#features">Explore platform</a>
+      </div>
+      <div class="trust-line">Predictive insights · Inventory visibility · Smarter medicine requests</div>
+    </section>
+
+    <section class="visual-panel">
+      <div class="visual-top"><span>SUPPLY INTELLIGENCE</span><span class="live-dot">● DEMO</span></div>
+      <div class="visual-title">Healthcare at a glance</div>
+      <div class="visual-grid">
+        <div class="visual-card"><small>STOCK MONITORING</small><strong>24/7</strong><span>Inventory visibility</span></div>
+        <div class="visual-card"><small>SMART ALERTS</small><strong>AI</strong><span>Predictive insights</span></div>
+        <div class="visual-card wide"><small>CONNECTED CARE</small><strong>One platform. Better coordination.</strong><span>Admin · Hospital · Ward staff</span></div>
+      </div>
+      <div class="visual-footer"><span>MEDICINE SUPPLY INTELLIGENCE</span><span>01 / 04</span></div>
+    </section>
+  </main>
+
+  <section class="features" id="features">
+    <div class="section-heading"><span>THE PLATFORM</span><h2>Smarter supply. Better care.</h2></div>
+    <div class="feature-grid">
+      <article class="feature-card"><div class="feature-icon">⌁</div><h3>Stockout Prediction</h3><p>Identify medicines at risk before inventory runs out.</p></article>
+      <article class="feature-card"><div class="feature-icon">◷</div><h3>Expiry Intelligence</h3><p>Monitor batches and identify potential medicine wastage.</p></article>
+      <article class="feature-card"><div class="feature-icon">⇄</div><h3>Smart Redistribution</h3><p>Find potential stock transfers between facilities.</p></article>
+      <article class="feature-card"><div class="feature-icon">＋</div><h3>Medicine Requests</h3><p>Let ward staff request medicines for their patients.</p></article>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div><span class="eyebrow">BUILT FOR HEALTHCARE TEAMS</span><h2>Every request matters.<br><span>Every medicine counts.</span></h2></div>
+    <p>Admin teams manage inventory and review requests. Hospital and ward staff view availability, request medicines and track fulfillment. Every action is designed around accountable supply coordination.</p>
+  </section>
+
+  <footer>© 2026 MediRescue AI · Predictive Medicine Supply Intelligence · Prototype using historical simulated data</footer>
+
+  <div class="modal hidden" id="authModal">
+    <div class="auth-box">
+      <button class="close-btn" id="closeModal">×</button>
+      <div class="auth-brand">✚ MediRescue<span>AI</span></div>
+      <div class="auth-kicker">HEALTHCARE SUPPLY INTELLIGENCE</div>
+      <h2 id="authTitle">Welcome back</h2>
+      <p class="auth-subtitle" id="authSubtitle">Sign in to continue to your workspace.</p>
+
+      <div class="auth-tabs">
+        <button class="tab active" id="loginTab">Login</button>
+        <button class="tab" id="signupTab">Create account</button>
+      </div>
+
+      <form id="authForm">
+        <label>Full name <span id="nameRequired" class="optional">(Signup only)</span></label>
+        <input id="fullName" type="text" placeholder="Enter your full name" autocomplete="name">
+
+        <label>Email address</label>
+        <input id="email" type="email" placeholder="you@hospital.com" required autocomplete="email">
+
+        <label>Password</label>
+        <input id="password" type="password" placeholder="Enter password" required minlength="8" autocomplete="current-password">
+
+        <label>Your role</label>
+        <select id="role">
+          <option value="staff">Hospital / Ward Staff</option>
+          <option value="admin">Administrator</option>
+        </select>
+
+        <button class="primary-btn submit-btn" type="submit" id="submitAuth">Login →</button>
+        <p class="auth-message" id="authMessage">Authentication will be connected to the backend in the next step. This form does not create accounts yet.</p>
+      </form>
+      <p class="security-note">🔒 Role-based access · Protected account workflow</p>
+    </div>
+  </div>
+  <script src="portal.js"></script>
+</body>
+</html>

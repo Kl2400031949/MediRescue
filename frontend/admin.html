@@ -1,0 +1,107 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediRescue AI | Admin</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body data-role="admin">
+<header>
+  <div class="brand">✚ MediRescue AI <span class="tag">ADMIN</span></div>
+  <nav>
+    <a href="index.html">Analytics Dashboard ↗</a>
+    <button onclick="logout()">Logout</button>
+  </nav>
+</header>
+<main>
+  <section class="welcome">
+    <p class="muted">ADMIN CONTROL CENTRE</p>
+    <h1>Welcome, <span id="userName">Admin</span>!</h1>
+    <p id="userEmail" class="muted"></p>
+  </section>
+
+  <div id="message" class="message"></div>
+
+  <section class="stats" id="stats">
+    <article class="stat"><span>Inventory Batches</span><strong id="batchCount">—</strong></article>
+    <article class="stat"><span>Facilities</span><strong id="facilityCount">—</strong></article>
+    <article class="stat"><span>Medicine Requests</span><strong id="requestCount">—</strong></article>
+    <article class="stat"><span>Pending Requests</span><strong id="pendingCount">—</strong></article>
+  </section>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="inventory">Inventory</button>
+    <button class="tab" data-tab="requests">Medicine Requests</button>
+    <button class="tab" data-tab="facilities">Facilities & Staff</button>
+    <button class="tab" data-tab="audit">Audit Log</button>
+    <a class="tab-link" href="index.html">Analytics ↗</a>
+  </div>
+
+  <section class="panel active" id="inventory">
+    <div class="panel-head">
+      <div><h2>Inventory Management</h2><p class="muted">Manage medicine batches and stock levels.</p></div>
+      <button class="primary" onclick="showInventoryForm()">+ Add Batch</button>
+    </div>
+    <div id="inventoryForm" class="form-panel hidden">
+      <h3 id="inventoryFormTitle">Add Inventory Batch</h3>
+      <form id="stockForm" class="form-grid">
+        <input type="hidden" id="stockId">
+        <label>Facility<select id="stockFacility" required></select></label>
+        <label>Medicine<select id="stockMedicine" required></select></label>
+        <label>Batch Number<input id="batchNumber" required maxlength="100"></label>
+        <label>Quantity<input id="quantity" type="number" min="0" required></label>
+        <label>Daily Consumption<input id="dailyConsumption" type="number" min="0" step="0.1" value="1" required></label>
+        <label>Safety Stock<input id="safetyStock" type="number" min="0" value="5" required></label>
+        <label>Expiry Date<input id="expiryDate" type="date" required></label>
+        <div class="form-actions">
+          <button class="primary" type="submit">Save Batch</button>
+          <button type="button" onclick="hideInventoryForm()">Cancel</button>
+        </div>
+      </form>
+    </div>
+    <input id="inventorySearch" class="search" placeholder="Search medicine, facility or batch...">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Medicine</th><th>Facility</th><th>Batch</th><th>Quantity</th><th>Daily Use</th><th>Days Cover</th><th>Expiry</th><th>Actions</th></tr></thead>
+        <tbody id="inventoryBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" id="requests">
+    <div class="panel-head"><div><h2>Medicine Requests</h2><p class="muted">Review, approve, reject and dispatch requests.</p></div><button onclick="loadRequests()">Refresh</button></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Patient Ref.</th><th>Medicine</th><th>Hospital</th><th>Staff</th><th>Quantity</th><th>Urgency</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="requestsBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" id="facilities">
+    <div class="panel-head"><div><h2>Facilities & Staff</h2><p class="muted">Create facilities and assign staff to hospitals.</p></div><button class="primary" onclick="document.getElementById('facilityForm').classList.toggle('hidden')">+ Add Facility</button></div>
+    <div id="facilityForm" class="form-panel hidden">
+      <h3>Create Facility</h3>
+      <form id="newFacilityForm" class="form-grid">
+        <label>Facility Name<input id="facilityName" required minlength="2"></label>
+        <label>Location<input id="facilityLocation" required minlength="2" placeholder="City / Area"></label>
+        <label>Transport Days<input id="transportDays" type="number" min="0" step="0.5" value="1"></label>
+        <div class="form-actions"><button class="primary" type="submit">Create Facility</button></div>
+      </form>
+    </div>
+    <h3>Existing Facilities</h3>
+    <div class="table-wrap"><table><thead><tr><th>Name</th><th>Location</th><th>Transport Days</th><th>Actions</th></tr></thead><tbody id="facilitiesBody"></tbody></table></div>
+    <h3>Staff Assignment</h3>
+    <div class="table-wrap"><table><thead><tr><th>Staff Member</th><th>Email</th><th>Current Facility</th><th>Assign Facility</th></tr></thead><tbody id="staffBody"></tbody></table></div>
+  </section>
+
+  <section class="panel" id="audit">
+    <div class="panel-head"><div><h2>Inventory Audit Log</h2><p class="muted">Recorded stock changes and dispatch actions.</p></div><button onclick="loadAudit()">Refresh</button></div>
+    <div class="table-wrap"><table><thead><tr><th>Time</th><th>Action</th><th>Inventory ID</th><th>Actor ID</th><th>Before</th><th>After</th></tr></thead><tbody id="auditBody"></tbody></table></div>
+  </section>
+</main>
+<footer>MediRescue AI · Predictive Medicine Supply Intelligence</footer>
+<script src="dashboard.js"></script>
+</body>
+</html>

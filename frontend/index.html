@@ -1,0 +1,100 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediRescue AI | Supply Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+    <div class="brand"><span class="brand-icon">✚</span><div><b>MediRescue AI</b><small>SUPPLY INTELLIGENCE</small></div></div>
+    <p class="nav-label">WORKSPACE</p>
+    <button class="nav active" data-page="overview">▦ &nbsp; Overview</button>
+    <button class="nav" data-page="stockout">◉ &nbsp; Stockout Risks</button>
+    <button class="nav" data-page="expiry">◷ &nbsp; Expiry Intelligence</button>
+    <button class="nav" data-page="redistribution">⇄ &nbsp; Redistribution</button>
+    <button class="nav" data-page="procurement">▤ &nbsp; Procurement</button>
+    <div class="sidebar-footer"><span class="dot"></span> API SYSTEM ONLINE<small>Historical simulation · 2024–2025</small></div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+    <div><span class="eyebrow">HEALTHCARE SUPPLY INTELLIGENCE</span><h1 id="page-title">Overview Dashboard</h1></div>
+    <div class="top-actions"><span id="snapshot-date">Loading snapshot...</span><button class="refresh" onclick="loadDashboard()">↻ Refresh</button></div>
+</header>
+
+<div id="error-banner" class="error hidden"></div>
+
+<section id="overview" class="page">
+    <div class="hero">
+        <div><span class="hero-tag">PREDICT BEFORE IT HAPPENS</span><h2>Smarter medicine supply.<br><span>Fewer stockouts.</span></h2><p>Predict inventory risks, prevent medicine shortages and make informed supply decisions.</p></div>
+        <div class="hero-symbol">✚</div>
+    </div>
+    <div class="section-title"><div><h2>Supply Overview</h2><p>Live API calculations on historical simulated data</p></div><span class="tag">HISTORICAL SIMULATION</span></div>
+    <div class="kpis">
+        <article class="kpi"><div>Inventory Records <span class="k-icon blue">▦</span></div><strong id="total-products">—</strong><small>Latest warehouse-SKU records</small></article>
+        <article class="kpi"><div>Critical Stockout Risks <span class="k-icon red">!</span></div><strong id="critical-count">—</strong><small>Require urgent attention</small></article>
+        <article class="kpi"><div>Expiry Risks <span class="k-icon orange">◷</span></div><strong id="expiry-count">—</strong><small>Potential expiry exposure</small></article>
+        <article class="kpi"><div>Transfer Suggestions <span class="k-icon green">⇄</span></div><strong id="transfer-count">—</strong><small>Pending human approval</small></article>
+    </div>
+    <div class="grid-two">
+        <article class="panel"><h3>Stockout Risk Distribution</h3><p>Warehouse-SKU risk classification</p><div class="chart-box"><canvas id="riskChart"></canvas></div></article>
+        <article class="panel"><h3>Intelligence Summary</h3><p>Risk levels across inventory records</p>
+            <div class="summary-row"><span class="legend red-bg"></span>Critical <b id="summary-critical">—</b></div>
+            <div class="summary-row"><span class="legend orange-bg"></span>High <b id="summary-high">—</b></div>
+            <div class="summary-row"><span class="legend yellow-bg"></span>Medium <b id="summary-medium">—</b></div>
+            <div class="summary-row"><span class="legend green-bg"></span>Low <b id="summary-low">—</b></div>
+            <div class="note"><b>Decision Support</b><p>Review alerts and recommendations before approving operational actions.</p></div>
+        </article>
+    </div>
+    <article class="panel"><div class="panel-head"><div><h3>Priority Stockout Alerts</h3><p>Highest risk medicine and warehouse combinations</p></div><button class="link-btn" onclick="showPage('stockout')">View all →</button></div><div id="priority-table" class="table-wrap">Loading...</div></article>
+</section>
+
+<section id="stockout" class="page hidden">
+    <div class="section-title"><div><h2>Stockout Risk Intelligence</h2><p>Identify medicines at risk of running out before replenishment.</p></div></div>
+    <div class="kpis compact">
+        <article class="kpi"><div>Critical</div><strong id="stock-critical">—</strong></article>
+        <article class="kpi"><div>High</div><strong id="stock-high">—</strong></article>
+        <article class="kpi"><div>Medium</div><strong id="stock-medium">—</strong></article>
+        <article class="kpi"><div>Low</div><strong id="stock-low">—</strong></article>
+    </div>
+    <article class="panel"><h3>Stockout Risk Records</h3><p>Sorted by risk score</p><div id="stockout-table" class="table-wrap">Loading...</div></article>
+</section>
+
+<section id="expiry" class="page hidden">
+    <div class="section-title"><div><h2>Expiry Risk Intelligence</h2><p>Identify stock that may expire before consumption.</p></div></div>
+    <div class="kpis compact">
+        <article class="kpi"><div>Analyzed Records</div><strong id="batch-count">—</strong></article>
+        <article class="kpi"><div>At-Risk Records</div><strong id="at-risk-batches">—</strong></article>
+        <article class="kpi"><div>Potential Waste</div><strong id="potential-waste">—</strong><small>Estimated units</small></article>
+        <article class="kpi"><div>Snapshot Date</div><strong class="small-value" id="expiry-date">—</strong></article>
+    </div>
+    <article class="panel"><h3>Expiry Monitoring</h3><p>Latest recorded batch per warehouse and SKU</p><div id="expiry-table" class="table-wrap">Loading...</div></article>
+</section>
+
+<section id="redistribution" class="page hidden">
+    <div class="section-title"><div><h2>Smart Redistribution</h2><p>Identify warehouse surplus that could help another warehouse.</p></div></div>
+    <div class="kpis compact"><article class="kpi"><div>Transfer Suggestions</div><strong id="transfer-total">—</strong></article></div>
+    <article class="panel"><h3>Recommended Transfers</h3><p>All transfer suggestions require human approval.</p><div id="redistribution-table" class="table-wrap">Loading...</div></article>
+</section>
+
+<section id="procurement" class="page hidden">
+    <div class="section-title"><div><h2>Procurement Intelligence</h2><p>Suggested replenishment based on demand, stock and lead time.</p></div></div>
+    <div class="kpis compact">
+        <article class="kpi"><div>Purchase Suggestions</div><strong id="procurement-total">—</strong></article>
+        <article class="kpi"><div>Estimated Order Value</div><strong class="small-value" id="procurement-value">—</strong><small>Indian rupees</small></article>
+    </div>
+    <article class="panel"><h3>Procurement Recommendations</h3><p>Suggested orders awaiting human review</p><div id="procurement-table" class="table-wrap">Loading...</div></article>
+</section>
+
+<footer>MEDIRESCUE AI · Predictive Medicine Supply Intelligence · Prototype using historical simulated data</footer>
+</main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

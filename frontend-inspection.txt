@@ -1,0 +1,352 @@
+MEDIRESCUE FRONTEND INSPECTION
+
+
+========== frontend\admin.html ==========
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediRescue AI | Admin Dashboard</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body data-role="admin">
+<header>
+    <div class="brand">? MediRescue AI <span class="tag">ADMIN</span></div>
+    <div>
+        <a href="index.html">Analytics Dashboard ?</a>
+        <button onclick="logout()">Logout</button>
+    </div>
+</header>
+<main>
+    <section class="welcome">
+        <p class="muted">ADMIN CONTROL CENTRE</p>
+        <h1>Welcome, <span id="userName">Admin</span>!</h1>
+        <p class="muted">Manage medicine supply, hospital requests and inventory intelligence.</p>
+        <p class="muted" id="userEmail"></p>
+    </section>
+
+    <div class="notice">
+        <strong>Important:</strong> Inventory and request-management actions are being connected to protected backend APIs. Existing analytics are available now.
+    </div>
+
+    <section class="grid">
+        <article class="card">
+            <div class="symbol">??</div>
+            <h3>Supply Analytics</h3>
+            <p>View stockout risks, expiry alerts, redistribution and procurement recommendations.</p>
+            <a class="action" href="index.html">Open Analytics</a>
+        </article>
+        <article class="card">
+            <div class="symbol">??</div>
+            <h3>Inventory Management</h3>
+            <p>Upload CSV/Excel stock files and manage medicine batches, quantities and expiry dates.</p>
+            <span class="tag">Backend integration next</span>
+        </article>
+        <article class="card">
+            <div class="symbol">??</div>
+            <h3>Facility Management</h3>
+            <p>Manage hospitals, warehouses and staff access.</p>
+            <span class="tag">Backend integration next</span>
+        </article>
+        <article class="card">
+            <div class="symbol">??</div>
+            <h3>Medicine Requests</h3>
+            <p>Review incoming staff requests and approve or reject medicine allocations.</p>
+            <span class="tag">Backend integration next</span>
+        </article>
+        <article class="card">
+            <div class="symbol">??</div>
+            <h3>Procurement & Redistribution</h3>
+            <p>Review recommended transfers and procurement actions before approval.</p>
+            <a class="action" href="index.html">View Recommendations</a>
+        </article>
+        <article class="card">
+            <div class="symbol">??</div>
+            <h3>Access Control</h3>
+            <p>Admin-only workspace. Staff accounts cannot access admin dashboard APIs.</p>
+            <span class="tag">Role verified by backend</span>
+        </article>
+    </section>
+</main>
+<footer>MediRescue AI · Predictive Medicine Supply Intelligence</footer>
+<script src="dashboard.js"></script>
+</body>
+</html>
+
+
+========== frontend\staff.html ==========
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediRescue AI | Staff Dashboard</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body data-role="staff">
+<header>
+    <div class="brand">? MediRescue AI <span class="tag">HOSPITAL STAFF</span></div>
+    <button onclick="logout()">Logout</button>
+</header>
+<main>
+    <section class="welcome">
+        <p class="muted">HOSPITAL / WARD WORKSPACE</p>
+        <h1>Welcome, <span id="userName">Staff</span>!</h1>
+        <p class="muted">Find available medicines and manage patient-related supply requests.</p>
+        <p class="muted" id="userEmail"></p>
+    </section>
+
+    <div class="notice">
+        <strong>Staff access:</strong> Inventory visibility is read-only. Only authorized admins can change stock quantities or manage inventory.
+    </div>
+
+    <section class="grid">
+        <article class="card">
+            <div class="symbol">??</div>
+            <h3>Medicine Availability</h3>
+            <p>Search medicines and view availability, facility stock and expiry information.</p>
+            <span class="tag">Inventory view integration next</span>
+        </article>
+        <article class="card">
+            <div class="symbol">?</div>
+            <h3>Request Medicine</h3>
+            <p>Submit a medicine request for a patient with quantity and urgency details.</p>
+            <span class="tag">Request API integration next</span>
+        </article>
+        <article class="card">
+            <div class="symbol">??</div>
+            <h3>My Requests</h3>
+            <p>Track pending, approved, rejected and dispatched medicine requests.</p>
+            <span class="tag">Request API integration next</span>
+        </article>
+        <article class="card">
+            <div class="symbol">??</div>
+            <h3>Confirm Receipt</h3>
+            <p>Confirm receipt of allocated medicines after delivery to your facility.</p>
+            <span class="tag">Workflow integration next</span>
+        </article>
+    </section>
+</main>
+<footer>MediRescue AI · Hospital Staff Portal</footer>
+<script src="dashboard.js"></script>
+</body>
+</html>
+
+
+========== frontend\dashboard.js ==========
+(async function () {
+    const expectedRole = document.body.dataset.role;
+    const token = localStorage.getItem("medirescue_token");
+
+    if (!token) {
+        window.location.replace("portal.html");
+        return;
+    }
+
+    try {
+        const response = await fetch("http://127.0.0.1:8000/api/auth/me", {
+            headers: { Authorization: `Bearer ${token}` }
+        });
+
+        if (!response.ok) throw new Error("Session expired");
+
+        const user = await response.json();
+
+        if (user.role !== expectedRole) {
+            window.location.replace(
+                user.role === "admin" ? "admin.html" : "staff.html"
+            );
+            return;
+        }
+
+        const name = document.getElementById("userName");
+        if (name) name.textContent = user.full_name;
+
+        const email = document.getElementById("userEmail");
+        if (email) email.textContent = user.email;
+
+    } catch (error) {
+        localStorage.removeItem("medirescue_token");
+        localStorage.removeItem("medirescue_user");
+        alert("Your session has expired. Please log in again.");
+        window.location.replace("portal.html");
+    }
+})();
+
+function logout() {
+    localStorage.removeItem("medirescue_token");
+    localStorage.removeItem("medirescue_user");
+    window.location.replace("portal.html");
+}
+
+
+========== frontend\dashboard.css ==========
+* { box-sizing: border-box; }
+body {
+    margin: 0; font-family: Inter, Segoe UI, Arial, sans-serif;
+    background: #f4f6fb; color: #172033;
+}
+header {
+    background: #111827; color: white; padding: 20px 5%;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 16px; flex-wrap: wrap;
+}
+.brand { font-size: 21px; font-weight: 800; }
+header a, header button {
+    color: white; text-decoration: none; border: 1px solid #526078;
+    background: transparent; border-radius: 8px; padding: 10px 15px;
+    cursor: pointer;
+}
+main { max-width: 1180px; margin: 35px auto; padding: 0 22px; }
+.welcome { margin-bottom: 28px; }
+.welcome h1 { margin-bottom: 8px; font-size: 30px; }
+.muted { color: #68748a; }
+.grid {
+    display: grid; grid-template-columns: repeat(auto-fit,minmax(235px,1fr));
+    gap: 18px;
+}
+.card {
+    background: white; border: 1px solid #e4e8f0; border-radius: 15px;
+    padding: 23px; box-shadow: 0 5px 18px rgba(20,35,60,.04);
+}
+.card h3 { margin: 10px 0; }
+.card p { color: #68748a; line-height: 1.55; }
+.card .symbol { font-size: 27px; }
+.action {
+    display: inline-block; margin-top: 12px; background: #242c54;
+    color: white; padding: 11px 15px; border-radius: 8px;
+    text-decoration: none; font-weight: 600;
+}
+.tag {
+    display: inline-block; background: #edf1f8; color: #4c5870;
+    border-radius: 20px; padding: 5px 10px; font-size: 12px;
+}
+.notice {
+    background: #fff8e8; border: 1px solid #f3dfad; color: #76551a;
+    padding: 14px 17px; border-radius: 10px; margin: 22px 0;
+}
+footer { text-align: center; color: #8490a3; padding: 35px; }
+
+
+========== frontend\portal.js ==========
+const API = "http://127.0.0.1:8000";
+let authMode = "login";
+
+const $ = (id) => document.getElementById(id);
+
+const modal = $("authModal");
+const form = $("authForm");
+const message = $("authMessage");
+const submitBtn = $("submitAuth");
+const roleSelect = $("role");
+const fullName = $("fullName");
+
+function showModal(mode = "login") {
+    authMode = mode;
+    modal.style.display = "flex";
+    updateForm();
+}
+
+function closeModal() {
+    modal.style.display = "none";
+    message.textContent = "";
+}
+
+function updateForm() {
+    const signup = authMode === "signup";
+
+    $("authTitle").textContent = signup ? "Create your account" : "Welcome back";
+    $("authSubtitle").textContent = signup
+        ? "Join MediRescue AI"
+        : "Login to continue to MediRescue AI";
+
+    $("loginTab").classList.toggle("active", !signup);
+    $("signupTab").classList.toggle("active", signup);
+
+    fullName.closest(".form-group")?.style && 
+        (fullName.closest(".form-group").style.display = signup ? "" : "none");
+
+    roleSelect.closest(".form-group")?.style &&
+        (roleSelect.closest(".form-group").style.display = signup ? "" : "none");
+
+    $("nameRequired").style.display = signup ? "" : "none";
+
+    submitBtn.textContent = signup ? "Create Account" : "Login";
+    message.textContent = "";
+}
+
+$("getStarted").addEventListener("click", () => showModal("signup"));
+$("navLogin").addEventListener("click", () => showModal("login"));
+$("closeModal").addEventListener("click", closeModal);
+$("loginTab").addEventListener("click", () => {
+    authMode = "login";
+    updateForm();
+});
+$("signupTab").addEventListener("click", () => {
+    authMode = "signup";
+    updateForm();
+});
+
+roleSelect.addEventListener("change", updateForm);
+
+form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const signup = authMode === "signup";
+    const payload = {
+        email: $("email").value.trim(),
+        password: $("password").value
+    };
+
+    if (signup) {
+        payload.full_name = fullName.value.trim();
+        payload.role = roleSelect.value;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Please wait...";
+    message.textContent = "";
+
+    try {
+        const response = await fetch(
+            `${API}/api/auth/${signup ? "signup" : "login"}`,
+            {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.detail || "Authentication failed");
+        }
+
+        localStorage.setItem("medirescue_token", result.access_token);
+        localStorage.setItem("medirescue_user", JSON.stringify(result.user));
+
+        message.style.color = "#16803c";
+        message.textContent = signup
+            ? "Account created successfully! Redirecting..."
+            : "Login successful! Redirecting...";
+
+        submitBtn.textContent = "Success!";
+
+        const dashboard = result.user.role === "admin"
+            ? "admin.html"
+            : "staff.html";
+
+        window.location.href = dashboard;
+    } catch (error) {
+        message.style.color = "#dc2626";
+        message.textContent = error.message;
+        submitBtn.disabled = false;
+        submitBtn.textContent = signup ? "Create Account" : "Login";
+    }
+});
+
+updateForm();
+
+

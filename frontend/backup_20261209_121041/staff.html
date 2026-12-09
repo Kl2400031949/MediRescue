@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediRescue AI | Staff Dashboard</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body data-role="staff">
+<header>
+    <div class="brand">✚ MediRescue AI <span class="tag">HOSPITAL STAFF</span></div>
+    <button onclick="logout()">Logout</button>
+</header>
+<main>
+    <section class="welcome">
+        <p class="muted">HOSPITAL / WARD WORKSPACE</p>
+        <h1>Welcome, <span id="userName">Staff</span>!</h1>
+        <p class="muted">Find available medicines and manage patient-related supply requests.</p>
+        <p class="muted" id="userEmail"></p>
+    </section>
+
+    <div class="notice">
+        <strong>Staff access:</strong> Inventory visibility is read-only. Only authorized admins can change stock quantities or manage inventory.
+    </div>
+
+    <section class="grid">
+        <article class="card">
+            <div class="symbol">💊</div>
+            <h3>Medicine Availability</h3>
+            <p>Search medicines and view availability, facility stock and expiry information.</p>
+            <span class="tag">Inventory view integration next</span>
+        </article>
+        <article class="card">
+            <div class="symbol">➕</div>
+            <h3>Request Medicine</h3>
+            <p>Submit a medicine request for a patient with quantity and urgency details.</p>
+            <span class="tag">Request API integration next</span>
+        </article>
+        <article class="card">
+            <div class="symbol">📋</div>
+            <h3>My Requests</h3>
+            <p>Track pending, approved, rejected and dispatched medicine requests.</p>
+            <span class="tag">Request API integration next</span>
+        </article>
+        <article class="card">
+            <div class="symbol">📥</div>
+            <h3>Confirm Receipt</h3>
+            <p>Confirm receipt of allocated medicines after delivery to your facility.</p>
+            <span class="tag">Workflow integration next</span>
+        </article>
+    </section>
+</main>
+<footer>MediRescue AI · Hospital Staff Portal</footer>
+<script src="dashboard.js"></script>
+</body>
+</html>

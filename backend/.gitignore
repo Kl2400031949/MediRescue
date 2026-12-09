@@ -1,0 +1,4 @@
+.auth_secret
+.admin_invite_code
+__pycache__/
+*.pyc

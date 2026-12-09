@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediRescue AI | Admin Dashboard</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body data-role="admin">
+<header>
+    <div class="brand">✚ MediRescue AI <span class="tag">ADMIN</span></div>
+    <div>
+        <a href="index.html">Analytics Dashboard ↗</a>
+        <button onclick="logout()">Logout</button>
+    </div>
+</header>
+<main>
+    <section class="welcome">
+        <p class="muted">ADMIN CONTROL CENTRE</p>
+        <h1>Welcome, <span id="userName">Admin</span>!</h1>
+        <p class="muted">Manage medicine supply, hospital requests and inventory intelligence.</p>
+        <p class="muted" id="userEmail"></p>
+    </section>
+
+    <div class="notice">
+        <strong>Important:</strong> Inventory and request-management actions are being connected to protected backend APIs. Existing analytics are available now.
+    </div>
+
+    <section class="grid">
+        <article class="card">
+            <div class="symbol">📊</div>
+            <h3>Supply Analytics</h3>
+            <p>View stockout risks, expiry alerts, redistribution and procurement recommendations.</p>
+            <a class="action" href="index.html">Open Analytics</a>
+        </article>
+        <article class="card">
+            <div class="symbol">📦</div>
+            <h3>Inventory Management</h3>
+            <p>Upload CSV/Excel stock files and manage medicine batches, quantities and expiry dates.</p>
+            <span class="tag">Backend integration next</span>
+        </article>
+        <article class="card">
+            <div class="symbol">🏥</div>
+            <h3>Facility Management</h3>
+            <p>Manage hospitals, warehouses and staff access.</p>
+            <span class="tag">Backend integration next</span>
+        </article>
+        <article class="card">
+            <div class="symbol">📝</div>
+            <h3>Medicine Requests</h3>
+            <p>Review incoming staff requests and approve or reject medicine allocations.</p>
+            <span class="tag">Backend integration next</span>
+        </article>
+        <article class="card">
+            <div class="symbol">🚚</div>
+            <h3>Procurement & Redistribution</h3>
+            <p>Review recommended transfers and procurement actions before approval.</p>
+            <a class="action" href="index.html">View Recommendations</a>
+        </article>
+        <article class="card">
+            <div class="symbol">🔐</div>
+            <h3>Access Control</h3>
+            <p>Admin-only workspace. Staff accounts cannot access admin dashboard APIs.</p>
+            <span class="tag">Role verified by backend</span>
+        </article>
+    </section>
+</main>
+<footer>MediRescue AI · Predictive Medicine Supply Intelligence</footer>
+<script src="dashboard.js"></script>
+</body>
+</html>
